@@ -70,3 +70,34 @@ def return_stats_wrapper(port_rets: pd.Series,
             plt.close(number)
 
     return statistics
+
+
+def intraday_to_daily_port_rets(intraday_port_rets: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
+    """Convert intraday portfolio returns to daily returns and generate pyfolio results.
+
+    Args:
+        intraday_port_rets: A DataFrame containing intraday portfolio returns with columns "date", "feature", and return columns.
+        output_dir: The directory to save the pyfolio results.
+
+    Returns:
+        A Pandas DataFrame containing performance statistics for each feature and horizon, with columns "metric" and "<feature>_<horizon>".
+    """
+    ret_cols = [col for col in intraday_port_rets.columns if col not in ['date', 'feature']]
+    perf_stats_list = []
+    for feature, frame in intraday_port_rets.groupby("feature", sort=False):
+        intraday = frame.set_index("date")[ret_cols].sort_index()
+        daily = (
+            intraday.add(1)
+            .groupby(intraday.index.normalize())
+            .prod(min_count=1)
+            .sub(1)
+        )
+
+        for horizon in ret_cols:
+            returns = daily[horizon].dropna().rename(f"{feature}_{horizon}")
+            statistics = return_stats_wrapper(returns, freq=1, output_dir=output_dir)
+            if not statistics.empty:
+                statistics.rename(columns={"value": f"{feature}_{horizon}"}, inplace=True)
+                perf_stats_list.append(statistics.set_index("metric"))
+    return pd.concat(perf_stats_list, axis=1).reset_index(drop=False) if perf_stats_list else pd.DataFrame()
+
