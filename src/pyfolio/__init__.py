@@ -6,6 +6,7 @@ from . import round_trips
 from . import timeseries
 from . import txn
 from . import utils
+from . import wrapper
 from .plotting import *  # noqa
 from .tears import *  # noqa
 
