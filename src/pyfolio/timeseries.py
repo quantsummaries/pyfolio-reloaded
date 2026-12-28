@@ -77,7 +77,8 @@ def max_drawdown(returns):
 
     Notes
     -----
-    See https://en.wikipedia.org/wiki/Drawdown_(economics) for more details.
+    See `Drawdown (economics) <https://en.wikipedia.org/wiki/Drawdown_(economics)>`_
+    for more details.
     """
 
     return ep.max_drawdown(returns)
@@ -519,8 +520,8 @@ def rolling_beta(returns, factor_returns, rolling_window=APPROX_BDAYS_PER_MONTH 
         If DataFrame is passed, computes rolling beta for each column.
         This is in the same style as returns.
     rolling_window : int, optional
-        The size of the rolling window, in days, over which to compute
-        beta (default 6 months).
+        The positive number of consecutive strategy observations in each
+        window (default 6 months).
 
     Returns
     -------
@@ -529,8 +530,11 @@ def rolling_beta(returns, factor_returns, rolling_window=APPROX_BDAYS_PER_MONTH 
 
     Notes
     -----
-    See https://en.wikipedia.org/wiki/Beta_(finance) for more details.
+    See `Beta (finance) <https://en.wikipedia.org/wiki/Beta_(finance)>`_ for more details.
     """
+
+    if rolling_window < 1:
+        raise ValueError("rolling_window must be positive")
 
     if factor_returns.ndim > 1:
         # Apply column-wise
@@ -539,10 +543,12 @@ def rolling_beta(returns, factor_returns, rolling_window=APPROX_BDAYS_PER_MONTH 
         )
     else:
         out = pd.Series(index=returns.index, dtype="float64")
-        for beg, end in zip(
-            returns.index[0:-rolling_window], returns.index[rolling_window:]
-        ):
-            out.loc[end] = ep.beta(returns.loc[beg:end], factor_returns.loc[beg:end])
+        factor_returns = factor_returns.reindex(returns.index)
+        for end in range(rolling_window, len(returns) + 1):
+            start = end - rolling_window
+            out.iloc[end - 1] = ep.beta(
+                returns.iloc[start:end], factor_returns.iloc[start:end]
+            )
 
         return out
 
@@ -569,7 +575,8 @@ def rolling_regression(
         Computes rolling beta for each column.
         This is in the same style as returns.
     rolling_window : int, optional
-        The days window over which to compute the beta. Defaults to 6 months.
+        The positive number of nonmissing strategy observations in each
+        window (default 6 months).
     nan_threshold : float, optional
         Skip a window if any factor exceeds this fraction of NaNs, or if
         no rows have observations for all factors.
@@ -580,6 +587,9 @@ def rolling_regression(
         DataFrame containing rolling beta coefficients to SMB, HML and UMD
     """
 
+    if rolling_window < 1:
+        raise ValueError("rolling_window must be positive")
+
     # We need to drop NaNs to regress
     ret_no_na = returns.dropna()
 
@@ -588,10 +598,8 @@ def rolling_regression(
 
     rolling_risk.index.name = "dt"
 
-    for beg, end in zip(
-        ret_no_na.index[:-rolling_window], ret_no_na.index[rolling_window:]
-    ):
-        returns_period = ret_no_na[beg:end]
+    for end in range(rolling_window, len(ret_no_na) + 1):
+        returns_period = ret_no_na.iloc[end - rolling_window : end]
         factor_returns_period = factor_returns.loc[returns_period.index]
 
         if np.all(factor_returns_period.isnull().mean() <= nan_threshold):
@@ -602,8 +610,9 @@ def rolling_regression(
                 factor_returns_period_dnan,
                 returns_period.loc[factor_returns_period_dnan.index],
             )
-            rolling_risk.loc[end, factor_returns.columns] = reg.coef_
-            rolling_risk.loc[end, "alpha"] = reg.intercept_
+            end_date = returns_period.index[-1]
+            rolling_risk.loc[end_date, factor_returns.columns] = reg.coef_
+            rolling_risk.loc[end_date, "alpha"] = reg.intercept_
 
     return rolling_risk
 
@@ -760,8 +769,9 @@ def perf_stats_bootstrap(returns, factor_returns=None, return_stats=True, **kwar
     factor_returns : pd.Series, optional
         Daily noncumulative returns of the benchmark factor to which betas are
         computed. Usually a benchmark such as market returns.
-        This is in the same style as returns.
-        If None, do not compute alpha, beta, and information ratio.
+        Alpha and beta resample complete strategy and benchmark pairs matched by
+        index. If there are no complete pairs, their statistics are NaN.
+        If None, do not compute alpha or beta.
     return_stats : boolean (optional)
         If True, returns a DataFrame of mean, median, 5 and 95 percentiles
         for each perf metric.
@@ -815,9 +825,9 @@ def calc_bootstrap(func, returns, *args, **kwargs):
         Daily returns of the strategy, noncumulative.
         See full explanation in tears.create_full_tear_sheet.
     factor_returns : pd.Series, optional
-        Daily noncumulative returns of the benchmark factor to which betas are
-        computed. Usually a benchmark such as market returns.
-        This is in the same style as returns.
+        Daily noncumulative benchmark returns. Both series are resampled as
+        pairs matched by index. Pairs with a missing value are excluded.
+        If there are no complete pairs, all samples are NaN.
     n_samples : int, optional
         Number of bootstrap samples to draw. Default is 1000.
         Increasing this will lead to more stable / accurate estimates.
@@ -829,10 +839,16 @@ def calc_bootstrap(func, returns, *args, **kwargs):
     """
 
     n_samples = kwargs.pop("n_samples", 1000)
-    out = np.empty(n_samples)
-
     factor_returns = kwargs.pop("factor_returns", None)
+    if factor_returns is not None:
+        factor_returns = factor_returns.reindex(returns.index)
+        complete = returns.notna() & factor_returns.notna()
+        returns = returns[complete]
+        factor_returns = factor_returns[complete]
+        if returns.empty:
+            return np.full(n_samples, np.nan)
 
+    out = np.empty(n_samples)
     for i in range(n_samples):
         idx = np.random.randint(len(returns), size=len(returns))
         returns_i = returns.iloc[idx].reset_index(drop=True)
@@ -946,7 +962,8 @@ def get_max_drawdown(returns):
 
     Notes
     -----
-    See https://en.wikipedia.org/wiki/Drawdown_(economics) for more details.
+    See `Drawdown (economics) <https://en.wikipedia.org/wiki/Drawdown_(economics)>`_
+    for more details.
     """
 
     returns = returns.copy()

@@ -228,5 +228,6 @@ zipline-reloaded = { path = "../zipline-reloaded", editable = true }
 
 [dependency-groups]
 dev = [
+    "pytest>=9.1.1",
     "setuptools-scm>=10.3.4",
 ]

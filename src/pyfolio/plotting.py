@@ -673,7 +673,10 @@ def show_perf_stats(
     else:
         if len(returns.index) > 0:
             date_rows["Total months"] = int(len(returns) / APPROX_BDAYS_PER_MONTH)
-        perf_stats = pd.DataFrame(perf_stats_all, columns=["Backtest"])
+        if isinstance(perf_stats_all, pd.Series):
+            perf_stats = pd.DataFrame(perf_stats_all, columns=["Backtest"])
+        else:
+            perf_stats = perf_stats_all.copy()
 
     # perf_stats is about to hold a mix of numeric and formatted-percent
     # strings in the same numeric-dtype column; cast to object up front
@@ -1220,7 +1223,7 @@ def show_and_plot_top_positions(
 
     df_top_long, df_top_short, df_top_abs = pos.get_top_long_short_abs(positions_alloc)
 
-    if show_and_plot == 1 or show_and_plot == 2:
+    if not hide_positions and show_and_plot in (1, 2):
         utils.print_table(
             pd.DataFrame(df_top_long * 100, columns=["max"]),
             float_format="{0:.2f}%".format,
@@ -1975,7 +1978,8 @@ def show_profit_attribution(round_trips):
 def plot_prob_profit_trade(round_trips, ax=None):
     """
     Plots a probability distribution for the event of making
-    a profitable trade.
+    a profitable trade when both profitable and nonprofitable trades
+    are present.
 
     Parameters
     ----------
@@ -1991,11 +1995,28 @@ def plot_prob_profit_trade(round_trips, ax=None):
         The axes that were plotted on.
     """
 
-    x = np.linspace(0, 1.0, 500)
-
     round_trips["profitable"] = round_trips.pnl > 0
+    profitable_count = round_trips.profitable.sum()
+    nonprofitable_count = len(round_trips) - profitable_count
+    if ax is None:
+        ax = plt.subplot()
 
-    dist = sp.stats.beta(round_trips.profitable.sum(), (~round_trips.profitable).sum())
+    ax.set_xlabel("Probability of making a profitable decision")
+    if profitable_count == 0 or nonprofitable_count == 0:
+        ax.text(
+            0.5,
+            0.5,
+            "Both profitable and nonprofitable trades\nare needed to estimate this distribution.",
+            ha="center",
+            va="center",
+            transform=ax.transAxes,
+        )
+        ax.set_xlim(0, 1)
+        ax.set_yticks([])
+        return ax
+
+    x = np.linspace(0, 1.0, 500)
+    dist = sp.stats.beta(profitable_count, nonprofitable_count)
     y = dist.pdf(x)
     lower_perc = dist.ppf(0.025)
     upper_perc = dist.ppf(0.975)
@@ -2003,14 +2024,10 @@ def plot_prob_profit_trade(round_trips, ax=None):
     lower_plot = dist.ppf(0.001)
     upper_plot = dist.ppf(0.999)
 
-    if ax is None:
-        ax = plt.subplot()
-
     ax.plot(x, y)
     ax.axvline(lower_perc, color="0.5")
     ax.axvline(upper_perc, color="0.5")
 
-    ax.set_xlabel("Probability of making a profitable decision")
     ax.set_ylabel("Belief")
     ax.set_xlim(lower_plot, upper_plot)
     ax.set_ylim((0, y.max() + 1.0))
