@@ -99,20 +99,13 @@ def percentage(x, pos):
 
 def format_asset(asset):
     """
-    If zipline asset objects are used, we want to print them out prettily
-    within the tear sheet. This function should only be applied directly
-    before displaying.
+    If asset-like objects are used, print them prettily in tear sheets.
+    This function should only be applied directly before displaying.
     """
-
-    try:
-        import zipline.assets
-    except ImportError:
-        return asset
-
-    if isinstance(asset, zipline.assets.Asset):
-        return asset.symbol
-    else:
-        return asset
+    symbol = getattr(asset, "symbol", None)
+    if symbol is not None:
+        return symbol
+    return asset
 
 
 def vectorize(func):

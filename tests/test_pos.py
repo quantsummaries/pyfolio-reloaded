@@ -96,6 +96,51 @@ class PositionsTestCase(TestCase):
 
         assert_frame_equal(result, expected)
 
+    def test_extract_pos_applies_asset_price_multiplier_without_zipline(self):
+        class AssetLike:
+            def __init__(self, symbol, price_multiplier):
+                self.symbol = symbol
+                self.price_multiplier = price_multiplier
+
+            def __hash__(self):
+                return hash((self.symbol, self.price_multiplier))
+
+            def __eq__(self, other):
+                return (
+                    isinstance(other, AssetLike)
+                    and self.symbol == other.symbol
+                    and self.price_multiplier == other.price_multiplier
+                )
+
+        asset = AssetLike("ES", 50)
+        index_dup = [Timestamp("2015-06-08", tz="UTC"), Timestamp("2015-06-09", tz="UTC")]
+        index = [Timestamp("2015-06-08", tz="UTC"), Timestamp("2015-06-09", tz="UTC")]
+        positions = DataFrame(
+            {
+                "amount": [1.0, 2.0],
+                "last_sale_price": [10.0, 20.0],
+                "sid": [asset, asset],
+            },
+            index=index_dup,
+        )
+        cash = Series([100.0, 200.0], index=index)
+
+        result = extract_pos(positions, cash)
+
+        expected = DataFrame(
+            OrderedDict(
+                [
+                    (asset, [500.0, 2000.0]),
+                    ("cash", [100.0, 200.0]),
+                ]
+            ),
+            index=index,
+        )
+        expected.index.name = "index"
+        expected.columns.name = "sid"
+
+        assert_frame_equal(result, expected)
+
     @parameterized.expand(
         [
             (

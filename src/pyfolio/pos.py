@@ -16,13 +16,6 @@ import pandas as pd
 import numpy as np
 import warnings
 
-try:
-    from zipline.assets import Equity, Future
-
-    ZIPLINE = True
-except ImportError:
-    ZIPLINE = False
-
 
 def get_percent_alloc(values):
     """
@@ -135,10 +128,10 @@ def extract_pos(positions, cash):
         index="index", columns="sid", values="values"
     )
 
-    if ZIPLINE:
-        for asset in values.columns:
-            if type(asset) in [Equity, Future]:
-                values[asset] = values[asset] * asset.price_multiplier
+    for asset in values.columns:
+        multiplier = getattr(asset, "price_multiplier", None)
+        if multiplier is not None:
+            values[asset] = values[asset] * multiplier
 
     values = values.join(cash, how="outer").fillna(0)
 
