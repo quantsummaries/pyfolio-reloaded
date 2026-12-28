@@ -5,6 +5,7 @@ import warnings
 from pathlib import Path
 import empyrical as ep
 import pytest
+from packaging.version import Version
 
 from pyfolio.perf_attrib import (
     perf_attrib,
