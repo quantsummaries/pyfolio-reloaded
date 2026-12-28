@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 import calendar
 import datetime
 from collections import OrderedDict
@@ -38,13 +39,13 @@ from . import utils
 from .utils import APPROX_BDAYS_PER_MONTH, MM_DISPLAY_UNIT
 
 
-def customize(func):
+def customize(func: Any) -> Any:
     """
     Decorator to set plotting context and axes style during function call.
     """
 
     @wraps(func)
-    def call_w_context(*args, **kwargs):
+    def call_w_context(*args: Any, **kwargs: Any) -> Any:
         set_context = kwargs.pop("set_context", True)
         if set_context:
             with plotting_context(), axes_style():
@@ -55,7 +56,7 @@ def customize(func):
     return call_w_context
 
 
-def plotting_context(context="notebook", font_scale=1.5, rc=None):
+def plotting_context(context: Any="notebook", font_scale: Any=1.5, rc: Any=None) -> Any:
     """
     Create pyfolio default plotting style context.
 
@@ -100,7 +101,7 @@ def plotting_context(context="notebook", font_scale=1.5, rc=None):
     return sns.plotting_context(context=context, font_scale=font_scale, rc=rc)
 
 
-def axes_style(style="darkgrid", rc=None):
+def axes_style(style: Any="darkgrid", rc: Any=None) -> Any:
     """
     Create pyfolio default axes style context.
 
@@ -140,7 +141,7 @@ def axes_style(style="darkgrid", rc=None):
     return sns.axes_style(style=style, rc=rc)
 
 
-def plot_monthly_returns_heatmap(returns, ax=None, **kwargs):
+def plot_monthly_returns_heatmap(returns: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots a heatmap of returns by month.
 
@@ -187,7 +188,7 @@ def plot_monthly_returns_heatmap(returns, ax=None, **kwargs):
     return ax
 
 
-def plot_annual_returns(returns, ax=None, **kwargs):
+def plot_annual_returns(returns: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots a bar graph of returns by year.
 
@@ -235,7 +236,7 @@ def plot_annual_returns(returns, ax=None, **kwargs):
     return ax
 
 
-def plot_monthly_returns_dist(returns, ax=None, **kwargs):
+def plot_monthly_returns_dist(returns: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots a distribution of monthly returns.
 
@@ -288,7 +289,7 @@ def plot_monthly_returns_dist(returns, ax=None, **kwargs):
     return ax
 
 
-def plot_holdings(returns, positions, legend_loc="best", ax=None, **kwargs):
+def plot_holdings(returns: Any, positions: Any, legend_loc: Any="best", ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots total amount of stocks with an active position, either short
     or long. Displays daily total, daily average per month, and
@@ -346,8 +347,8 @@ def plot_holdings(returns, positions, legend_loc="best", ax=None, **kwargs):
 
 
 def plot_long_short_holdings(
-    returns, positions, legend_loc="upper left", ax=None, **kwargs
-):
+    returns: Any, positions: Any, legend_loc: Any="upper left", ax: Any=None, **kwargs: Any
+) -> Any:
     """
     Plots total amount of stocks with an active position, breaking out
     short and long into transparent filled regions.
@@ -409,7 +410,7 @@ def plot_long_short_holdings(
     return ax
 
 
-def plot_drawdown_periods(returns, top=10, ax=None, **kwargs):
+def plot_drawdown_periods(returns: Any, top: Any=10, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots cumulative returns highlighting top drawdown periods.
 
@@ -459,7 +460,7 @@ def plot_drawdown_periods(returns, top=10, ax=None, **kwargs):
     return ax
 
 
-def plot_drawdown_underwater(returns, ax=None, **kwargs):
+def plot_drawdown_underwater(returns: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots how far underwaterr returns are over time, or plots current
     drawdown vs. date.
@@ -494,7 +495,7 @@ def plot_drawdown_underwater(returns, ax=None, **kwargs):
     return ax
 
 
-def plot_perf_stats(returns, factor_returns, ax=None):
+def plot_perf_stats(returns: Any, factor_returns: Any, ax: Any=None) -> Any:
     """
     Create box plot of some performance metrics of the strategy.
     The width of the box whiskers is determined by a bootstrap.
@@ -541,16 +542,16 @@ STAT_FUNCS_PCT = [
 
 
 def show_perf_stats(
-    returns,
-    factor_returns=None,
-    positions=None,
-    transactions=None,
-    turnover_denom="AGB",
-    live_start_date=None,
-    bootstrap=False,
-    header_rows=None,
-    return_df=False,
-):
+    returns: Any,
+    factor_returns: Any=None,
+    positions: Any=None,
+    transactions: Any=None,
+    turnover_denom: Any="AGB",
+    live_start_date: Any=None,
+    bootstrap: Any=False,
+    header_rows: Any=None,
+    return_df: Any=False,
+) -> Any:
     """
     Prints some performance metrics of the strategy.
 
@@ -704,7 +705,7 @@ def show_perf_stats(
     )
 
 
-def plot_returns(returns, live_start_date=None, ax=None):
+def plot_returns(returns: Any, live_start_date: Any=None, ax: Any=None) -> Any:
     """
     Plots raw returns over time.
 
@@ -750,17 +751,17 @@ def plot_returns(returns, live_start_date=None, ax=None):
 
 
 def plot_rolling_returns(
-    returns,
-    factor_returns=None,
-    live_start_date=None,
-    logy=False,
-    cone_std=None,
-    legend_loc="best",
-    volatility_match=False,
-    cone_function=timeseries.forecast_cone_bootstrap,
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    factor_returns: Any=None,
+    live_start_date: Any=None,
+    logy: Any=False,
+    cone_std: Any=None,
+    legend_loc: Any="best",
+    volatility_match: Any=False,
+    cone_function: Any=timeseries.forecast_cone_bootstrap,
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Plots cumulative rolling returns versus some benchmarks'.
 
@@ -889,7 +890,7 @@ def plot_rolling_returns(
     return ax
 
 
-def plot_rolling_beta(returns, factor_returns, legend_loc="best", ax=None, **kwargs):
+def plot_rolling_beta(returns: Any, factor_returns: Any, legend_loc: Any="best", ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots the rolling 6-month and 12-month beta versus date.
 
@@ -946,13 +947,13 @@ def plot_rolling_beta(returns, factor_returns, legend_loc="best", ax=None, **kwa
 
 
 def plot_rolling_volatility(
-    returns,
-    factor_returns=None,
-    rolling_window=APPROX_BDAYS_PER_MONTH * 6,
-    legend_loc="best",
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    factor_returns: Any=None,
+    rolling_window: Any=APPROX_BDAYS_PER_MONTH * 6,
+    legend_loc: Any="best",
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Plots the rolling volatility versus date.
 
@@ -1020,13 +1021,13 @@ def plot_rolling_volatility(
 
 
 def plot_rolling_sharpe(
-    returns,
-    factor_returns=None,
-    rolling_window=APPROX_BDAYS_PER_MONTH * 6,
-    legend_loc="best",
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    factor_returns: Any=None,
+    rolling_window: Any=APPROX_BDAYS_PER_MONTH * 6,
+    legend_loc: Any="best",
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Plots the rolling Sharpe ratio versus date.
 
@@ -1089,7 +1090,7 @@ def plot_rolling_sharpe(
     return ax
 
 
-def plot_gross_leverage(returns, positions, ax=None, **kwargs):
+def plot_gross_leverage(returns: Any, positions: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots gross leverage versus date.
 
@@ -1128,7 +1129,7 @@ def plot_gross_leverage(returns, positions, ax=None, **kwargs):
     return ax
 
 
-def plot_exposures(returns, positions, ax=None, **kwargs):
+def plot_exposures(returns: Any, positions: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots a cake chart of the long and short exposure.
 
@@ -1180,14 +1181,14 @@ def plot_exposures(returns, positions, ax=None, **kwargs):
 
 
 def show_and_plot_top_positions(
-    returns,
-    positions_alloc,
-    show_and_plot=2,
-    hide_positions=False,
-    legend_loc="real_best",
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    positions_alloc: Any,
+    show_and_plot: Any=2,
+    hide_positions: Any=False,
+    legend_loc: Any="real_best",
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Prints and/or plots the exposures of the top 10 held positions of
     all time.
@@ -1286,7 +1287,7 @@ def show_and_plot_top_positions(
         return ax
 
 
-def plot_max_median_position_concentration(positions, ax=None, **kwargs):
+def plot_max_median_position_concentration(positions: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots the max and median of long and short position concentrations
     over the time.
@@ -1318,7 +1319,7 @@ def plot_max_median_position_concentration(positions, ax=None, **kwargs):
     return ax
 
 
-def plot_sector_allocations(returns, sector_alloc, ax=None, **kwargs):
+def plot_sector_allocations(returns: Any, sector_alloc: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots the sector exposures of the portfolio over time.
 
@@ -1364,7 +1365,7 @@ def plot_sector_allocations(returns, sector_alloc, ax=None, **kwargs):
     return ax
 
 
-def plot_return_quantiles(returns, live_start_date=None, ax=None, **kwargs):
+def plot_return_quantiles(returns: Any, live_start_date: Any=None, ax: Any=None, **kwargs: Any) -> Any:
     """
     Creates a box plot of daily, weekly, and monthly return
     distributions.
@@ -1453,14 +1454,14 @@ def plot_return_quantiles(returns, live_start_date=None, ax=None, **kwargs):
 
 
 def plot_turnover(
-    returns,
-    transactions,
-    positions,
-    turnover_denom="AGB",
-    legend_loc="best",
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    transactions: Any,
+    positions: Any,
+    turnover_denom: Any="AGB",
+    legend_loc: Any="best",
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Plots turnover vs. date.
 
@@ -1527,13 +1528,13 @@ def plot_turnover(
 
 
 def plot_slippage_sweep(
-    returns,
-    positions,
-    transactions,
-    slippage_params=(3, 8, 10, 12, 15, 20, 50),
-    ax=None,
-    **kwargs,
-):
+    returns: Any,
+    positions: Any,
+    transactions: Any,
+    slippage_params: Any=(3, 8, 10, 12, 15, 20, 50),
+    ax: Any=None,
+    **kwargs: Any,
+) -> Any:
     """
     Plots equity curves at different per-dollar slippage assumptions.
 
@@ -1583,7 +1584,7 @@ def plot_slippage_sweep(
     return ax
 
 
-def plot_slippage_sensitivity(returns, positions, transactions, ax=None, **kwargs):
+def plot_slippage_sensitivity(returns: Any, positions: Any, transactions: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots curve relating per-dollar slippage to average annual returns.
 
@@ -1631,15 +1632,15 @@ def plot_slippage_sensitivity(returns, positions, transactions, ax=None, **kwarg
 
 
 def plot_capacity_sweep(
-    returns,
-    transactions,
-    market_data,
-    bt_starting_capital,
-    min_pv=100000,
-    max_pv=300000000,
-    step_size=1000000,
-    ax=None,
-):
+    returns: Any,
+    transactions: Any,
+    market_data: Any,
+    bt_starting_capital: Any,
+    min_pv: Any=100000,
+    max_pv: Any=300000000,
+    step_size: Any=1000000,
+    ax: Any=None,
+) -> Any:
     txn_daily_w_bar = capacity.daily_txns_with_bar_data(transactions, market_data)
 
     captial_base_sweep = pd.Series()
@@ -1665,8 +1666,8 @@ def plot_capacity_sweep(
 
 
 def plot_daily_turnover_hist(
-    transactions, positions, turnover_denom="AGB", ax=None, **kwargs
-):
+    transactions: Any, positions: Any, turnover_denom: Any="AGB", ax: Any=None, **kwargs: Any
+) -> Any:
     """
     Plots a histogram of daily turnover rates.
 
@@ -1701,7 +1702,7 @@ def plot_daily_turnover_hist(
     return ax
 
 
-def plot_daily_volume(returns, transactions, ax=None, **kwargs):
+def plot_daily_volume(returns: Any, transactions: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots trading volume per day vs. date.
 
@@ -1745,8 +1746,8 @@ def plot_daily_volume(returns, transactions, ax=None, **kwargs):
 
 
 def plot_txn_time_hist(
-    transactions, bin_minutes=5, tz="America/New_York", ax=None, **kwargs
-):
+    transactions: Any, bin_minutes: Any=5, tz: Any="America/New_York", ax: Any=None, **kwargs: Any
+) -> Any:
     """
     Plots a histogram of transaction times, binning the times into
     buckets of a given duration.
@@ -1805,7 +1806,7 @@ def plot_txn_time_hist(
     return ax
 
 
-def show_worst_drawdown_periods(returns, top=5):
+def show_worst_drawdown_periods(returns: Any, top: Any=5) -> Any:
     """
     Prints information about the worst drawdown periods.
 
@@ -1829,7 +1830,7 @@ def show_worst_drawdown_periods(returns, top=5):
     )
 
 
-def plot_monthly_returns_timeseries(returns, ax=None, **kwargs):
+def plot_monthly_returns_timeseries(returns: Any, ax: Any=None, **kwargs: Any) -> Any:
     """
     Plots monthly returns as a timeseries.
 
@@ -1849,7 +1850,7 @@ def plot_monthly_returns_timeseries(returns, ax=None, **kwargs):
         The axes that were plotted on.
     """
 
-    def cumulate_returns(x):
+    def cumulate_returns(x: Any) -> Any:
         return ep.cum_returns(x)[-1]
 
     if ax is None:
@@ -1885,7 +1886,7 @@ def plot_monthly_returns_timeseries(returns, ax=None, **kwargs):
     return ax
 
 
-def plot_round_trip_lifetimes(round_trips, disp_amount=16, lsize=18, ax=None):
+def plot_round_trip_lifetimes(round_trips: Any, disp_amount: Any=16, lsize: Any=18, ax: Any=None) -> Any:
     """
     Plots timespans and directions of a sample of round trip trades.
 
@@ -1942,7 +1943,7 @@ def plot_round_trip_lifetimes(round_trips, disp_amount=16, lsize=18, ax=None):
     return ax
 
 
-def show_profit_attribution(round_trips):
+def show_profit_attribution(round_trips: Any) -> Any:
     """
     Prints the share of total PnL contributed by each
     traded name.
@@ -1975,7 +1976,7 @@ def show_profit_attribution(round_trips):
     )
 
 
-def plot_prob_profit_trade(round_trips, ax=None):
+def plot_prob_profit_trade(round_trips: Any, ax: Any=None) -> Any:
     """
     Plots a probability distribution for the event of making
     a profitable trade when both profitable and nonprofitable trades
@@ -2037,15 +2038,15 @@ def plot_prob_profit_trade(round_trips, ax=None):
 
 
 def plot_cones(
-    name,
-    bounds,
-    oos_returns,
-    num_samples=1000,
-    ax=None,
-    cone_std=(1.0, 1.5, 2.0),
-    random_seed=None,
-    num_strikes=3,
-):
+    name: Any,
+    bounds: Any,
+    oos_returns: Any,
+    num_samples: Any=1000,
+    ax: Any=None,
+    cone_std: Any=(1.0, 1.5, 2.0),
+    random_seed: Any=None,
+    num_strikes: Any=3,
+) -> Any:
     """
     Plots the upper and lower bounds of an n standard deviation
     cone of forecasted cumulative returns. Redraws a new cone when

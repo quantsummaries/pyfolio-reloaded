@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 import warnings
 from collections import deque, OrderedDict
 from math import copysign
@@ -84,7 +85,7 @@ DURATION_STATS = [
 ]
 
 
-def agg_all_long_short(round_trips, col, stats_dict):
+def agg_all_long_short(round_trips: Any, col: Any, stats_dict: Any) -> Any:
     stats_all = (
         round_trips.assign(ones=1)
         .groupby("ones")[col]
@@ -100,7 +101,7 @@ def agg_all_long_short(round_trips, col, stats_dict):
     return stats_all.join(stats_long_short)
 
 
-def _groupby_consecutive(txn, max_delta=pd.Timedelta("8h")):
+def _groupby_consecutive(txn: Any, max_delta: Any=pd.Timedelta("8h")) -> Any:
     """Merge transactions of the same direction separated by less than
     max_delta time duration.
 
@@ -121,7 +122,7 @@ def _groupby_consecutive(txn, max_delta=pd.Timedelta("8h")):
 
     """
 
-    def vwap(transaction):
+    def vwap(transaction: Any) -> Any:
         if transaction.amount.sum() == 0:
             warnings.warn("Zero transacted shares, setting vwap to nan.")
             return np.nan
@@ -151,7 +152,7 @@ def _groupby_consecutive(txn, max_delta=pd.Timedelta("8h")):
     return out
 
 
-def extract_round_trips(transactions, portfolio_value=None):
+def extract_round_trips(transactions: Any, portfolio_value: Any=None) -> Any:
     """Group transactions into "round trips". First, transactions are
     grouped by day and directionality. Then, long and short
     transactions are matched to create round-trip round_trips for which
@@ -275,7 +276,7 @@ def extract_round_trips(transactions, portfolio_value=None):
     return roundtrips
 
 
-def add_closing_transactions(positions, transactions):
+def add_closing_transactions(positions: Any, transactions: Any) -> Any:
     """
     Appends transactions that close out all positions at the end of
     the timespan covered by positions data. Utilizes pricing information
@@ -328,7 +329,7 @@ def add_closing_transactions(positions, transactions):
     return closed_txns
 
 
-def apply_sector_mappings_to_round_trips(round_trips, sector_mappings):
+def apply_sector_mappings_to_round_trips(round_trips: Any, sector_mappings: Any) -> Any:
     """
     Translates round trip symbols to sectors.
 
@@ -356,7 +357,7 @@ def apply_sector_mappings_to_round_trips(round_trips, sector_mappings):
     return sector_round_trips
 
 
-def gen_round_trip_stats(round_trips):
+def gen_round_trip_stats(round_trips: Any) -> Any:
     """Generate various round-trip statistics.
 
     Parameters
@@ -395,7 +396,7 @@ def gen_round_trip_stats(round_trips):
     return stats
 
 
-def print_round_trip_stats(round_trips, hide_pos=False):
+def print_round_trip_stats(round_trips: Any, hide_pos: Any=False) -> Any:
     """Print various round-trip statistics. Tries to pretty-print tables
     with HTML output if run inside IPython NB.
 

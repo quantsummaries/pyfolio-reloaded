@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 import warnings
 
 from collections import OrderedDict
@@ -27,13 +28,13 @@ PERF_ATTRIB_TURNOVER_THRESHOLD = 0.25
 
 
 def perf_attrib(
-    returns,
-    positions,
-    factor_returns,
-    factor_loadings,
-    transactions=None,
-    pos_in_dollars=True,
-):
+    returns: Any,
+    positions: Any,
+    factor_returns: Any,
+    factor_loadings: Any,
+    transactions: Any=None,
+    pos_in_dollars: Any=True,
+) -> Any:
     """
     Attributes the performance of a returns stream to a set of risk factors.
 
@@ -161,8 +162,8 @@ def perf_attrib(
 
 
 def compute_exposures(
-    positions, factor_loadings, stack_positions=True, pos_in_dollars=True
-):
+    positions: Any, factor_loadings: Any, stack_positions: Any=True, pos_in_dollars: Any=True
+) -> Any:
     """
     Compute daily risk factor exposures.
 
@@ -235,7 +236,7 @@ def compute_exposures(
     return ep.compute_exposures(positions, factor_loadings)
 
 
-def create_perf_attrib_stats(perf_attrib, risk_exposures):
+def create_perf_attrib_stats(perf_attrib: Any, risk_exposures: Any) -> Any:
     """
     Takes perf attribution data over a period of time and computes annualized
     multifactor alpha, multifactor sharpe, risk exposures.
@@ -282,13 +283,13 @@ def create_perf_attrib_stats(perf_attrib, risk_exposures):
 
 
 def show_perf_attrib_stats(
-    returns,
-    positions,
-    factor_returns,
-    factor_loadings,
-    transactions=None,
-    pos_in_dollars=True,
-):
+    returns: Any,
+    positions: Any,
+    factor_returns: Any,
+    factor_loadings: Any,
+    transactions: Any=None,
+    pos_in_dollars: Any=True,
+) -> Any:
     """
     Calls `perf_attrib` using inputs, and displays outputs using
     `utils.print_table`.
@@ -346,7 +347,7 @@ def show_perf_attrib_stats(
     )
 
 
-def plot_returns(perf_attrib_data, cost=None, ax=None):
+def plot_returns(perf_attrib_data: Any, cost: Any=None, ax: Any=None) -> Any:
     """
     Plot total, specific, and common returns.
 
@@ -412,7 +413,7 @@ def plot_returns(perf_attrib_data, cost=None, ax=None):
     return ax
 
 
-def plot_alpha_returns(alpha_returns, ax=None):
+def plot_alpha_returns(alpha_returns: Any, ax: Any=None) -> Any:
     """
     Plot histogram of daily multi-factor alpha returns (specific returns).
 
@@ -443,10 +444,10 @@ def plot_alpha_returns(alpha_returns, ax=None):
 
 
 def plot_factor_contribution_to_perf(
-    perf_attrib_data,
-    ax=None,
-    title="Cumulative common returns attribution",
-):
+    perf_attrib_data: Any,
+    ax: Any=None,
+    title: Any="Cumulative common returns attribution",
+) -> Any:
     """
     Plot each factor's contribution to performance.
 
@@ -498,7 +499,7 @@ def plot_factor_contribution_to_perf(
     return ax
 
 
-def plot_risk_exposures(exposures, ax=None, title="Daily risk factor exposures"):
+def plot_risk_exposures(exposures: Any, ax: Any=None, title: Any="Daily risk factor exposures") -> Any:
     """
     Parameters
     ----------
@@ -533,13 +534,13 @@ def plot_risk_exposures(exposures, ax=None, title="Daily risk factor exposures")
 
 
 def _align_and_warn(
-    returns,
-    positions,
-    factor_returns,
-    factor_loadings,
-    transactions=None,
-    pos_in_dollars=True,
-):
+    returns: Any,
+    positions: Any,
+    factor_returns: Any,
+    factor_loadings: Any,
+    transactions: Any=None,
+    pos_in_dollars: Any=True,
+) -> Any:
     """
     Align inputs, warn about missing coverage and return covered position weights.
     """
@@ -656,7 +657,7 @@ def _align_and_warn(
     return (returns, positions, factor_returns, factor_loadings)
 
 
-def _stack_positions(positions, pos_in_dollars=True):
+def _stack_positions(positions: Any, pos_in_dollars: Any=True) -> Any:
     """
     Convert positions to percentages if necessary, and change them
     to long format.
@@ -686,7 +687,7 @@ def _stack_positions(positions, pos_in_dollars=True):
     return positions
 
 
-def _cumulative_returns_less_costs(returns, costs):
+def _cumulative_returns_less_costs(returns: Any, costs: Any) -> Any:
     """
     Compute cumulative returns, less costs.
     """

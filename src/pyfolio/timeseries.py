@@ -12,6 +12,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 from collections import OrderedDict
 from functools import partial
 
@@ -35,7 +36,7 @@ DEPRECATION_WARNING = (
 )
 
 
-def var_cov_var_normal(P, c, mu=0, sigma=1):
+def var_cov_var_normal(P: Any, c: Any, mu: Any=0, sigma: Any=1) -> Any:
     """
     Variance-covariance calculation of daily Value-at-Risk in a
     portfolio.
@@ -60,7 +61,7 @@ def var_cov_var_normal(P, c, mu=0, sigma=1):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def max_drawdown(returns):
+def max_drawdown(returns: Any) -> Any:
     """
     Determines the maximum drawdown of a strategy.
 
@@ -85,7 +86,7 @@ def max_drawdown(returns):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def annual_return(returns, period=DAILY):
+def annual_return(returns: Any, period: Any=DAILY) -> Any:
     """
     Determines the mean annual growth rate of returns.
 
@@ -109,7 +110,7 @@ def annual_return(returns, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def annual_volatility(returns, period=DAILY):
+def annual_volatility(returns: Any, period: Any=DAILY) -> Any:
     """
     Determines the annual volatility of a strategy.
 
@@ -133,7 +134,7 @@ def annual_volatility(returns, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def calmar_ratio(returns, period=DAILY):
+def calmar_ratio(returns: Any, period: Any=DAILY) -> Any:
     """
     Determines the Calmar ratio, or drawdown ratio, of a strategy.
 
@@ -162,7 +163,7 @@ def calmar_ratio(returns, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def omega_ratio(returns, annual_return_threshhold=0.0):
+def omega_ratio(returns: Any, annual_return_threshhold: Any=0.0) -> Any:
     """
     Determines the Omega ratio of a strategy.
 
@@ -203,7 +204,7 @@ def omega_ratio(returns, annual_return_threshhold=0.0):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def sortino_ratio(returns, required_return=0, period=DAILY):
+def sortino_ratio(returns: Any, required_return: Any=0, period: Any=DAILY) -> Any:
     """
     Determines the Sortino ratio of a strategy.
 
@@ -232,7 +233,7 @@ def sortino_ratio(returns, required_return=0, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def downside_risk(returns, required_return=0, period=DAILY):
+def downside_risk(returns: Any, required_return: Any=0, period: Any=DAILY) -> Any:
     """
     Determines the downside deviation below a threshold
 
@@ -261,7 +262,7 @@ def downside_risk(returns, required_return=0, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def sharpe_ratio(returns, risk_free=0, period=DAILY):
+def sharpe_ratio(returns: Any, risk_free: Any=0, period: Any=DAILY) -> Any:
     """
     Determines the Sharpe ratio of a strategy.
 
@@ -293,7 +294,7 @@ def sharpe_ratio(returns, risk_free=0, period=DAILY):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def alpha_beta(returns, factor_returns):
+def alpha_beta(returns: Any, factor_returns: Any) -> Any:
     """
     Calculates both alpha and beta.
 
@@ -319,7 +320,7 @@ def alpha_beta(returns, factor_returns):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def alpha(returns, factor_returns):
+def alpha(returns: Any, factor_returns: Any) -> Any:
     """
     Calculates annualized alpha.
 
@@ -343,7 +344,7 @@ def alpha(returns, factor_returns):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def beta(returns, factor_returns):
+def beta(returns: Any, factor_returns: Any) -> Any:
     """
     Calculates beta.
 
@@ -367,7 +368,7 @@ def beta(returns, factor_returns):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def stability_of_timeseries(returns):
+def stability_of_timeseries(returns: Any) -> Any:
     """
     Determines R-squared of a linear fit to the cumulative
     log returns. Computes an ordinary least squares linear fit,
@@ -389,7 +390,7 @@ def stability_of_timeseries(returns):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def tail_ratio(returns):
+def tail_ratio(returns: Any) -> Any:
     """
     Determines the ratio between the right (95%) and left tail (5%).
 
@@ -411,7 +412,7 @@ def tail_ratio(returns):
     return ep.tail_ratio(returns)
 
 
-def common_sense_ratio(returns):
+def common_sense_ratio(returns: Any) -> Any:
     """
     Common sense ratio is the multiplication of the tail ratio and the
     Gain-to-Pain-Ratio -- sum(profits) / sum(losses).
@@ -435,7 +436,7 @@ def common_sense_ratio(returns):
     return ep.tail_ratio(returns) * (1 + ep.annual_return(returns))
 
 
-def normalize(returns, starting_value=1):
+def normalize(returns: Any, starting_value: Any=1) -> Any:
     """
     Normalizes a returns timeseries based on the first value.
 
@@ -457,7 +458,7 @@ def normalize(returns, starting_value=1):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def cum_returns(returns, starting_value=0):
+def cum_returns(returns: Any, starting_value: Any=0) -> Any:
     """
     Compute cumulative returns from simple returns.
 
@@ -484,7 +485,7 @@ def cum_returns(returns, starting_value=0):
 
 
 @deprecated(msg=DEPRECATION_WARNING)
-def aggregate_returns(returns, convert_to):
+def aggregate_returns(returns: Any, convert_to: Any) -> Any:
     """
     Aggregates returns by week, month, or year.
 
@@ -505,7 +506,7 @@ def aggregate_returns(returns, convert_to):
     return ep.aggregate_returns(returns, convert_to=convert_to)
 
 
-def rolling_beta(returns, factor_returns, rolling_window=APPROX_BDAYS_PER_MONTH * 6):
+def rolling_beta(returns: Any, factor_returns: Any, rolling_window: Any=APPROX_BDAYS_PER_MONTH * 6) -> Any:
     """
     Determines the rolling beta of a strategy.
 
@@ -554,11 +555,11 @@ def rolling_beta(returns, factor_returns, rolling_window=APPROX_BDAYS_PER_MONTH 
 
 
 def rolling_regression(
-    returns,
-    factor_returns,
-    rolling_window=APPROX_BDAYS_PER_MONTH * 6,
-    nan_threshold=0.1,
-):
+    returns: Any,
+    factor_returns: Any,
+    rolling_window: Any=APPROX_BDAYS_PER_MONTH * 6,
+    nan_threshold: Any=0.1,
+) -> Any:
     """
     Computes rolling factor betas using a multivariate linear regression
     (separate linear regressions is problematic because the factors may be
@@ -617,7 +618,7 @@ def rolling_regression(
     return rolling_risk
 
 
-def gross_lev(positions):
+def gross_lev(positions: Any) -> Any:
     """
     Calculates the gross leverage of a strategy.
 
@@ -637,7 +638,7 @@ def gross_lev(positions):
     return exposure / positions.sum(axis=1)
 
 
-def value_at_risk(returns, period=None, sigma=2.0):
+def value_at_risk(returns: Any, period: Any=None, sigma: Any=2.0) -> Any:
     """
     Get value at risk (VaR).
 
@@ -704,12 +705,12 @@ STAT_FUNC_NAMES = {
 
 
 def perf_stats(
-    returns,
-    factor_returns=None,
-    positions=None,
-    transactions=None,
-    turnover_denom="AGB",
-):
+    returns: Any,
+    factor_returns: Any=None,
+    positions: Any=None,
+    transactions: Any=None,
+    turnover_denom: Any="AGB",
+) -> Any:
     """
     Calculates various performance metrics of a strategy, for use in
     plotting.show_perf_stats.
@@ -758,7 +759,7 @@ def perf_stats(
     return stats
 
 
-def perf_stats_bootstrap(returns, factor_returns=None, return_stats=True, **kwargs):
+def perf_stats_bootstrap(returns: Any, factor_returns: Any=None, return_stats: Any=True, **kwargs: Any) -> Any:
     """Calculates various bootstrapped performance metrics of a strategy.
 
     Parameters
@@ -810,7 +811,7 @@ def perf_stats_bootstrap(returns, factor_returns=None, return_stats=True, **kwar
         return bootstrap_values
 
 
-def calc_bootstrap(func, returns, *args, **kwargs):
+def calc_bootstrap(func: Any, returns: Any, *args: Any, **kwargs: Any) -> Any:
     """Performs a bootstrap analysis on a user-defined function returning
     a summary statistic.
 
@@ -861,7 +862,7 @@ def calc_bootstrap(func, returns, *args, **kwargs):
     return out
 
 
-def calc_distribution_stats(x):
+def calc_distribution_stats(x: Any) -> Any:
     """Calculate various summary statistics of data.
 
     Parameters
@@ -890,7 +891,7 @@ def calc_distribution_stats(x):
     )
 
 
-def _underwater(returns):
+def _underwater(returns: Any) -> Any:
     """
     Drawdown from the running peak, counting the starting value as a peak.
 
@@ -904,7 +905,7 @@ def _underwater(returns):
     return df_cum / running_max - 1
 
 
-def get_max_drawdown_underwater(underwater):
+def get_max_drawdown_underwater(underwater: Any) -> Any:
     """
     Determines peak, valley, and recovery dates given an 'underwater'
     DataFrame.
@@ -945,7 +946,7 @@ def get_max_drawdown_underwater(underwater):
     return peak, valley, recovery
 
 
-def get_max_drawdown(returns):
+def get_max_drawdown(returns: Any) -> Any:
     """
     Determines the maximum drawdown of a strategy.
 
@@ -971,7 +972,7 @@ def get_max_drawdown(returns):
     return get_max_drawdown_underwater(underwater)
 
 
-def get_top_drawdowns(returns, top=10):
+def get_top_drawdowns(returns: Any, top: Any=10) -> Any:
     """
     Finds top drawdowns, sorted by drawdown amount.
 
@@ -1018,7 +1019,7 @@ def get_top_drawdowns(returns, top=10):
     return drawdowns
 
 
-def gen_drawdown_table(returns, top=10):
+def gen_drawdown_table(returns: Any, top: Any=10) -> Any:
     """
     Places top drawdowns in a table.
 
@@ -1075,7 +1076,7 @@ def gen_drawdown_table(returns, top=10):
     return df_drawdowns
 
 
-def rolling_volatility(returns, rolling_vol_window):
+def rolling_volatility(returns: Any, rolling_vol_window: Any) -> Any:
     """
     Determines the rolling volatility of a strategy.
 
@@ -1096,7 +1097,7 @@ def rolling_volatility(returns, rolling_vol_window):
     return returns.rolling(rolling_vol_window).std() * np.sqrt(APPROX_BDAYS_PER_YEAR)
 
 
-def rolling_sharpe(returns, rolling_sharpe_window):
+def rolling_sharpe(returns: Any, rolling_sharpe_window: Any) -> Any:
     """
     Determines the rolling Sharpe ratio of a strategy.
 
@@ -1126,8 +1127,8 @@ def rolling_sharpe(returns, rolling_sharpe_window):
 
 
 def simulate_paths(
-    is_returns, num_days, starting_value=1, num_samples=1000, random_seed=None
-):
+    is_returns: Any, num_days: Any, starting_value: Any=1, num_samples: Any=1000, random_seed: Any=None
+) -> Any:
     """
     Gnerate alternate paths using available values from in-sample returns.
 
@@ -1161,7 +1162,7 @@ def simulate_paths(
     return samples
 
 
-def summarize_paths(samples, cone_std=(1.0, 1.5, 2.0), starting_value=1.0):
+def summarize_paths(samples: Any, cone_std: Any=(1.0, 1.5, 2.0), starting_value: Any=1.0) -> Any:
     """
     Gnerate the upper and lower bounds of an n standard deviation
     cone of forecasted cumulative returns.
@@ -1197,13 +1198,13 @@ def summarize_paths(samples, cone_std=(1.0, 1.5, 2.0), starting_value=1.0):
 
 
 def forecast_cone_bootstrap(
-    is_returns,
-    num_days,
-    cone_std=(1.0, 1.5, 2.0),
-    starting_value=1,
-    num_samples=1000,
-    random_seed=None,
-):
+    is_returns: Any,
+    num_days: Any,
+    cone_std: Any=(1.0, 1.5, 2.0),
+    starting_value: Any=1,
+    num_samples: Any=1000,
+    random_seed: Any=None,
+) -> Any:
     """
     Determines the upper and lower bounds of an n standard deviation
     cone of forecasted cumulative returns. Future cumulative mean and
@@ -1257,7 +1258,7 @@ def forecast_cone_bootstrap(
     return cone_bounds
 
 
-def extract_interesting_date_ranges(returns, periods=None):
+def extract_interesting_date_ranges(returns: Any, periods: Any=None) -> Any:
     """
     Extracts returns based on interesting events. See
     gen_date_range_interesting.

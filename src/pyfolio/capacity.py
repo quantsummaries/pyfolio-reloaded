@@ -1,3 +1,4 @@
+from typing import Any
 import empyrical as ep
 import numpy as np
 import pandas as pd
@@ -5,7 +6,7 @@ import pandas as pd
 from . import pos
 
 
-def daily_txns_with_bar_data(transactions, market_data):
+def daily_txns_with_bar_data(transactions: Any, market_data: Any) -> Any:
     """
     Sums the absolute value of shares traded in each name on each day.
     Adds columns containing the closing price and total daily volume for
@@ -45,12 +46,12 @@ def daily_txns_with_bar_data(transactions, market_data):
 
 
 def days_to_liquidate_positions(
-    positions,
-    market_data,
-    max_bar_consumption=0.2,
-    capital_base=1e6,
-    mean_volume_window=5,
-):
+    positions: Any,
+    market_data: Any,
+    max_bar_consumption: Any=0.2,
+    capital_base: Any=1e6,
+    mean_volume_window: Any=5,
+) -> Any:
     """
     Compute the number of days that would have been required
     to fully liquidate each position on each day based on the
@@ -103,13 +104,13 @@ def days_to_liquidate_positions(
 
 
 def get_max_days_to_liquidate_by_ticker(
-    positions,
-    market_data,
-    max_bar_consumption=0.2,
-    capital_base=1e6,
-    mean_volume_window=5,
-    last_n_days=None,
-):
+    positions: Any,
+    market_data: Any,
+    max_bar_consumption: Any=0.2,
+    capital_base: Any=1e6,
+    mean_volume_window: Any=5,
+    last_n_days: Any=None,
+) -> Any:
     """
     Finds the longest estimated liquidation time for each traded
     name over the course of backtest (or last n days of the backtest).
@@ -171,7 +172,7 @@ def get_max_days_to_liquidate_by_ticker(
     return worst_liq
 
 
-def get_low_liquidity_transactions(transactions, market_data, last_n_days=None):
+def get_low_liquidity_transactions(transactions: Any, market_data: Any, last_n_days: Any=None) -> Any:
     """
     For each traded name, find the daily transaction total that consumed
     the greatest proportion of available daily bar volume.
@@ -206,12 +207,12 @@ def get_low_liquidity_transactions(transactions, market_data, last_n_days=None):
 
 
 def apply_slippage_penalty(
-    returns,
-    txn_daily,
-    simulate_starting_capital,
-    backtest_starting_capital,
-    impact=0.1,
-):
+    returns: Any,
+    txn_daily: Any,
+    simulate_starting_capital: Any,
+    backtest_starting_capital: Any,
+    impact: Any=0.1,
+) -> Any:
     """
     Applies quadratic volumeshare slippage model to daily returns based
     on the proportion of the observed historical daily bar dollar volume

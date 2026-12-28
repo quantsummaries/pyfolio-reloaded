@@ -1,3 +1,4 @@
+from typing import Any
 from pathlib import Path
 
 import empyrical as ep
@@ -12,15 +13,15 @@ def plot_rolling_returns_df(
     returns: pd.DataFrame,
     output_dir: Path | str | None = None,
     *,
-    factor_returns=None,
-    live_start_date=None,
-    logy=False,
-    cone_std=None,
-    legend_loc="best",
-    volatility_match=False,
-    cone_function=timeseries.forecast_cone_bootstrap,
-    ax=None,
-    **kwargs,
+    factor_returns: Any=None,
+    live_start_date: Any=None,
+    logy: Any=False,
+    cone_std: Any=None,
+    legend_loc: Any="best",
+    volatility_match: Any=False,
+    cone_function: Any=timeseries.forecast_cone_bootstrap,
+    ax: Any=None,
+    **kwargs: Any,
 ) -> pd.DataFrame:
     """
     Compound and plot each column of noncumulative returns, starting at 1.

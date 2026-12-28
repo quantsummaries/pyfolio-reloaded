@@ -12,10 +12,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 import pandas as pd
 
 
-def map_transaction(txn):
+def map_transaction(txn: Any) -> Any:
     """
     Maps a single transaction row to a dictionary.
 
@@ -48,7 +49,7 @@ def map_transaction(txn):
     }
 
 
-def make_transaction_frame(transactions):
+def make_transaction_frame(transactions: Any) -> Any:
     """
     Formats a transaction DataFrame.
 
@@ -83,7 +84,7 @@ def make_transaction_frame(transactions):
     return df
 
 
-def get_txn_vol(transactions):
+def get_txn_vol(transactions: Any) -> Any:
     """
     Extract daily transaction data from set of transaction objects.
 
@@ -113,7 +114,7 @@ def get_txn_vol(transactions):
     return pd.concat([daily_values, daily_amounts], axis=1)
 
 
-def adjust_returns_for_slippage(returns, positions, transactions, slippage_bps):
+def adjust_returns_for_slippage(returns: Any, positions: Any, transactions: Any, slippage_bps: Any) -> Any:
     """
     Apply a slippage penalty for every dollar traded.
 
@@ -148,7 +149,7 @@ def adjust_returns_for_slippage(returns, positions, transactions, slippage_bps):
     return adjusted_returns
 
 
-def get_turnover(positions, transactions, denominator="AGB"):
+def get_turnover(positions: Any, transactions: Any, denominator: Any="AGB") -> Any:
     """
      - Value of purchases and sales divided by either the actual
      gross book or the portfolio value for the time step.

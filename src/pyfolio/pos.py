@@ -12,12 +12,13 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from typing import Any
 import pandas as pd
 import numpy as np
 import warnings
 
 
-def get_percent_alloc(values):
+def get_percent_alloc(values: Any) -> Any:
     """
     Determines a portfolio's allocations.
 
@@ -35,7 +36,7 @@ def get_percent_alloc(values):
     return values.divide(values.sum(axis="columns"), axis="rows")
 
 
-def get_top_long_short_abs(positions, top=10):
+def get_top_long_short_abs(positions: Any, top: Any=10) -> Any:
     """
     Finds the top long, short, and absolute positions.
 
@@ -66,7 +67,7 @@ def get_top_long_short_abs(positions, top=10):
     return df_top_long, df_top_short, df_top_abs
 
 
-def get_max_median_position_concentration(positions):
+def get_max_median_position_concentration(positions: Any) -> Any:
     """
     Finds the max and median long and short position concentrations
     in each time period specified by the index of positions.
@@ -98,7 +99,7 @@ def get_max_median_position_concentration(positions):
     return alloc_summary
 
 
-def extract_pos(positions, cash):
+def extract_pos(positions: Any, cash: Any) -> Any:
     """
     Extract position values from backtest object as returned by
     get_backtest() on the Quantopian research platform.
@@ -142,7 +143,7 @@ def extract_pos(positions, cash):
     return values
 
 
-def get_sector_exposures(positions, symbol_sector_map):
+def get_sector_exposures(positions: Any, symbol_sector_map: Any) -> Any:
     """
     Sum position exposures by sector.
 
@@ -194,7 +195,7 @@ def get_sector_exposures(positions, symbol_sector_map):
     return sector_exp
 
 
-def get_long_short_pos(positions):
+def get_long_short_pos(positions: Any) -> Any:
     """
     Determines the long and short allocations in a portfolio.
 

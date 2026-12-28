@@ -1,4 +1,5 @@
 """Utilities for marking deprecated functions."""
+from typing import Any
 
 # Copyright 2018 Quantopian, Inc.
 #
@@ -18,7 +19,7 @@ import warnings
 from functools import wraps
 
 
-def deprecated(msg=None, stacklevel=2):
+def deprecated(msg: Any=None, stacklevel: Any=2) -> Any:
     """
     Used to mark a function as deprecated.
     Parameters
@@ -34,9 +35,9 @@ def deprecated(msg=None, stacklevel=2):
     def function_a(*args, **kwargs):
     """
 
-    def deprecated_dec(fn):
+    def deprecated_dec(fn: Any) -> Any:
         @wraps(fn)
-        def wrapper(*args, **kwargs):
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
             warnings.warn(
                 msg or "Function %s is deprecated." % fn.__name__,
                 category=DeprecationWarning,

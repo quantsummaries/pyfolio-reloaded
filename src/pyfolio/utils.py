@@ -13,6 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from typing import Any
 import warnings
 from itertools import cycle
 
@@ -73,7 +74,7 @@ pandas_version = Version(pd.__version__)
 pandas_one_point_three_or_less = pandas_version <= Version("1.4")
 
 
-def one_dec_places(x, pos):
+def one_dec_places(x: Any, pos: Any) -> Any:
     """
     Adds 1/10th decimal to plot ticks.
     """
@@ -81,7 +82,7 @@ def one_dec_places(x, pos):
     return "%.1f" % x
 
 
-def two_dec_places(x, pos):
+def two_dec_places(x: Any, pos: Any) -> Any:
     """
     Adds 1/100th decimal to plot ticks.
     """
@@ -89,7 +90,7 @@ def two_dec_places(x, pos):
     return "%.2f" % x
 
 
-def percentage(x, pos):
+def percentage(x: Any, pos: Any) -> Any:
     """
     Adds percentage sign to plot ticks.
     """
@@ -97,7 +98,7 @@ def percentage(x, pos):
     return "%.0f%%" % x
 
 
-def format_asset(asset):
+def format_asset(asset: Any) -> Any:
     """
     If asset-like objects are used, print them prettily in tear sheets.
     This function should only be applied directly before displaying.
@@ -108,13 +109,13 @@ def format_asset(asset):
     return asset
 
 
-def vectorize(func):
+def vectorize(func: Any) -> Any:
     """
     Decorator so that functions can be written to work on Series but
     may still be called with DataFrames.
     """
 
-    def wrapper(df, *args, **kwargs):
+    def wrapper(df: Any, *args: Any, **kwargs: Any) -> Any:
         if df.ndim == 1:
             return func(df, *args, **kwargs)
         elif df.ndim == 2:
@@ -123,7 +124,7 @@ def vectorize(func):
     return wrapper
 
 
-def extract_rets_pos_txn_from_zipline(backtest):
+def extract_rets_pos_txn_from_zipline(backtest: Any) -> Any:
     """
     Extract returns, positions, transactions and leverage from the
     backtest data structure returned by zipline.TradingAlgorithm.run().
@@ -185,7 +186,7 @@ def extract_rets_pos_txn_from_zipline(backtest):
     return returns, positions, transactions
 
 
-def print_table(table, name=None, float_format=None, formatters=None, header_rows=None):
+def print_table(table: Any, name: Any=None, float_format: Any=None, formatters: Any=None, header_rows: Any=None) -> Any:
     """
     Pretty print a pandas DataFrame.
 
@@ -235,7 +236,7 @@ def print_table(table, name=None, float_format=None, formatters=None, header_row
     display(HTML(html))
 
 
-def standardize_data(x):
+def standardize_data(x: Any) -> Any:
     """
     Standardize an array with mean and standard deviation.
 
@@ -253,7 +254,7 @@ def standardize_data(x):
     return (x - np.mean(x)) / np.std(x)
 
 
-def detect_intraday(positions, transactions, threshold=0.25):
+def detect_intraday(positions: Any, transactions: Any, threshold: Any=0.25) -> Any:
     """
     Attempt to detect an intraday strategy. Get the number of
     positions held at the end of the day, and divide that by the
@@ -282,7 +283,7 @@ def detect_intraday(positions, transactions, threshold=0.25):
     return daily_pos.count(axis=1).sum() / txn_count < threshold
 
 
-def check_intraday(estimate, returns, positions, transactions):
+def check_intraday(estimate: Any, returns: Any, positions: Any, transactions: Any) -> Any:
     """
     Logic for checking if a strategy is intraday and processing it.
 
@@ -330,7 +331,7 @@ def check_intraday(estimate, returns, positions, transactions):
         return positions
 
 
-def estimate_intraday(returns, positions, transactions, EOD_hour=23):
+def estimate_intraday(returns: Any, positions: Any, transactions: Any, EOD_hour: Any=23) -> Any:
     """
     Intraday strategies will often not hold positions at the day end.
     This attempts to find the point in the day that best represents
@@ -394,7 +395,7 @@ def estimate_intraday(returns, positions, transactions, EOD_hour=23):
     return corrected_positions
 
 
-def clip_returns_to_benchmark(rets, benchmark_rets):
+def clip_returns_to_benchmark(rets: Any, benchmark_rets: Any) -> Any:
     """
     Drop entries from rets so that the start and end dates of rets match those
     of benchmark_rets.
@@ -425,7 +426,7 @@ def clip_returns_to_benchmark(rets, benchmark_rets):
     return clipped_rets
 
 
-def _comparable_live_start(dt, index):
+def _comparable_live_start(dt: Any, index: Any) -> Any:
     """Compare the UTC live-start instant with an aware or naive return index."""
     timestamp = empyrical.utils.get_utc_timestamp(dt)
     if index.tz is None:
@@ -433,7 +434,7 @@ def _comparable_live_start(dt, index):
     return timestamp.tz_convert(index.tz)
 
 
-def to_utc(df):
+def to_utc(df: Any) -> Any:
     """
     For use in tests; applied UTC timestamp to DataFrame.
     """
@@ -446,7 +447,7 @@ def to_utc(df):
     return df
 
 
-def to_series(df):
+def to_series(df: Any) -> Any:
     """
     For use in tests; converts DataFrame's first column to Series.
     """
@@ -463,7 +464,7 @@ default_returns_func = empyrical.utils.default_returns_func
 SETTINGS = {"returns_func": default_returns_func}
 
 
-def register_return_func(func):
+def register_return_func(func: Any) -> Any:
     """
     Registers the 'returns_func' that will be called for
     retrieving returns data.
@@ -486,7 +487,7 @@ def register_return_func(func):
     SETTINGS["returns_func"] = func
 
 
-def get_symbol_rets(symbol, start=None, end=None):
+def get_symbol_rets(symbol: Any, start: Any=None, end: Any=None) -> Any:
     """
     Calls the currently registered 'returns_func'
 
@@ -513,8 +514,8 @@ def get_symbol_rets(symbol, start=None, end=None):
 
 
 def configure_legend(
-    ax, autofmt_xdate=True, change_colors=False, rotation=30, ha="right"
-):
+    ax: Any, autofmt_xdate: Any=True, change_colors: Any=False, rotation: Any=30, ha: Any="right"
+) -> Any:
     """
     Format legend for perf attribution plots:
     - put legend to the right of plot instead of overlapping with it
@@ -556,7 +557,7 @@ def configure_legend(
             label.set_rotation(rotation)
 
 
-def sample_colormap(cmap_name, n_samples):
+def sample_colormap(cmap_name: Any, n_samples: Any) -> Any:
     """
     Sample a colormap from matplotlib
     """
