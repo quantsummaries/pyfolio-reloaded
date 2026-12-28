@@ -10,7 +10,7 @@ from . import plotting, tears, timeseries
 def return_stats_wrapper(port_rets: pd.Series,
                          freq: int,
                          output_dir: Path | str,
-                         benchmark_rets: pd.Series = None) -> pd.DataFrame:
+                         benchmark_rets: pd.Series | None = None) -> pd.DataFrame:
     """Generate a returns tear-sheet image and write returns/statistics artifacts.
 
     Args:
@@ -72,7 +72,9 @@ def return_stats_wrapper(port_rets: pd.Series,
     return statistics
 
 
-def intraday_to_daily_port_rets(intraday_port_rets: pd.DataFrame, output_dir: Path) -> pd.DataFrame:
+def intraday_to_daily_port_rets(
+    intraday_port_rets: pd.DataFrame, output_dir: Path | str
+) -> pd.DataFrame:
     """Convert intraday portfolio returns to daily returns and generate pyfolio results.
 
     Args:
@@ -82,8 +84,11 @@ def intraday_to_daily_port_rets(intraday_port_rets: pd.DataFrame, output_dir: Pa
     Returns:
         A Pandas DataFrame containing performance statistics for each feature and horizon, with columns "metric" and "<feature>_<horizon>".
     """
-    ret_cols = [col for col in intraday_port_rets.columns if col not in ['date', 'feature']]
-    perf_stats_list = []
+    output_dir = Path(output_dir)
+    ret_cols: list[str] = [
+        col for col in intraday_port_rets.columns if col not in ["date", "feature"]
+    ]
+    perf_stats_list: list[pd.DataFrame] = []
     for feature, frame in intraday_port_rets.groupby("feature", sort=False):
         intraday = frame.set_index("date")[ret_cols].sort_index()
         daily = (

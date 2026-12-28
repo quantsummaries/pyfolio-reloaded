@@ -13,7 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import warnings
+from collections.abc import Mapping, Sequence
 from time import time
+from typing import Any
 
 import empyrical as ep
 import matplotlib.gridspec as gridspec
@@ -55,7 +57,7 @@ FACTOR_PARTITIONS = {
 }
 
 
-def timer(msg_body, previous_time):
+def timer(msg_body: str, previous_time: float) -> float:
     current_time = time()
     run_time = current_time - previous_time
     message = "\nFinished " + msg_body + " (required {:.2f} seconds)."
@@ -65,28 +67,28 @@ def timer(msg_body, previous_time):
 
 
 def create_full_tear_sheet(
-    returns,
-    positions=None,
-    transactions=None,
-    market_data=None,
-    benchmark_rets=None,
-    slippage=None,
-    live_start_date=None,
-    sector_mappings=None,
-    round_trips=False,
-    estimate_intraday="infer",
-    hide_positions=False,
-    cone_std=(1.0, 1.5, 2.0),
-    bootstrap=False,
-    unadjusted_returns=None,
-    turnover_denom="AGB",
-    set_context=True,
-    factor_returns=None,
-    factor_loadings=None,
-    pos_in_dollars=True,
-    header_rows=None,
-    factor_partitions=FACTOR_PARTITIONS,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame | None = None,
+    transactions: pd.DataFrame | None = None,
+    market_data: pd.DataFrame | None = None,
+    benchmark_rets: pd.Series | None = None,
+    slippage: float | int | None = None,
+    live_start_date: Any = None,
+    sector_mappings: Mapping[str, str] | pd.Series | None = None,
+    round_trips: bool = False,
+    estimate_intraday: str | bool = "infer",
+    hide_positions: bool = False,
+    cone_std: float | tuple[float, ...] = (1.0, 1.5, 2.0),
+    bootstrap: bool = False,
+    unadjusted_returns: pd.Series | None = None,
+    turnover_denom: str = "AGB",
+    set_context: bool = True,
+    factor_returns: pd.DataFrame | None = None,
+    factor_loadings: pd.DataFrame | None = None,
+    pos_in_dollars: bool = True,
+    header_rows: Mapping[str, Any] | None = None,
+    factor_partitions: Mapping[str, Sequence[str]] | None = FACTOR_PARTITIONS,
+) -> None:
     """
     Generate a number of tear sheets that are useful
     for analyzing a strategy's performance.
@@ -275,16 +277,16 @@ def create_full_tear_sheet(
 
 @plotting.customize
 def create_simple_tear_sheet(
-    returns,
-    positions=None,
-    transactions=None,
-    benchmark_rets=None,
-    slippage=None,
-    estimate_intraday="infer",
-    live_start_date=None,
-    turnover_denom="AGB",
-    header_rows=None,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame | None = None,
+    transactions: pd.DataFrame | None = None,
+    benchmark_rets: pd.Series | None = None,
+    slippage: float | int | None = None,
+    estimate_intraday: str | bool = "infer",
+    live_start_date: Any = None,
+    turnover_denom: str = "AGB",
+    header_rows: Mapping[str, Any] | None = None,
+) -> None:
     """
     Simpler version of create_full_tear_sheet; generates summary performance
     statistics and important plots as a single image.
@@ -481,17 +483,17 @@ def create_simple_tear_sheet(
 
 @plotting.customize
 def create_returns_tear_sheet(
-    returns,
-    positions=None,
-    transactions=None,
-    live_start_date=None,
-    cone_std=(1.0, 1.5, 2.0),
-    benchmark_rets=None,
-    bootstrap=False,
-    turnover_denom="AGB",
-    header_rows=None,
-    return_fig=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame | None = None,
+    transactions: pd.DataFrame | None = None,
+    live_start_date: Any = None,
+    cone_std: float | tuple[float, ...] = (1.0, 1.5, 2.0),
+    benchmark_rets: pd.Series | None = None,
+    bootstrap: bool = False,
+    turnover_denom: str = "AGB",
+    header_rows: Mapping[str, Any] | None = None,
+    return_fig: bool = False,
+) -> plt.Figure | None:
     """
     Generate a number of plots for analyzing a strategy's returns.
 
@@ -679,15 +681,15 @@ def create_returns_tear_sheet(
 
 @plotting.customize
 def create_position_tear_sheet(
-    returns,
-    positions,
-    show_and_plot_top_pos=2,
-    hide_positions=False,
-    sector_mappings=None,
-    transactions=None,
-    estimate_intraday="infer",
-    return_fig=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame,
+    show_and_plot_top_pos: int = 2,
+    hide_positions: bool = False,
+    sector_mappings: Mapping[str, str] | pd.Series | None = None,
+    transactions: pd.DataFrame | None = None,
+    estimate_intraday: str | bool = "infer",
+    return_fig: bool = False,
+) -> plt.Figure | None:
     """
     Generate a number of plots for analyzing a
     strategy's positions and holdings.
@@ -788,14 +790,14 @@ def create_position_tear_sheet(
 
 @plotting.customize
 def create_txn_tear_sheet(
-    returns,
-    positions,
-    transactions,
-    turnover_denom="AGB",
-    unadjusted_returns=None,
-    estimate_intraday="infer",
-    return_fig=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame,
+    transactions: pd.DataFrame,
+    turnover_denom: str = "AGB",
+    unadjusted_returns: pd.Series | None = None,
+    estimate_intraday: str | bool = "infer",
+    return_fig: bool = False,
+) -> plt.Figure | None:
     """
     Generate a number of plots for analyzing a strategy's transactions.
 
@@ -889,14 +891,14 @@ def create_txn_tear_sheet(
 
 @plotting.customize
 def create_round_trip_tear_sheet(
-    returns,
-    positions,
-    transactions,
-    sector_mappings=None,
-    estimate_intraday="infer",
-    return_fig=False,
-    hide_positions=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame,
+    transactions: pd.DataFrame,
+    sector_mappings: Mapping[str, str] | pd.Series | None = None,
+    estimate_intraday: str | bool = "infer",
+    return_fig: bool = False,
+    hide_positions: bool = False,
+) -> plt.Figure | None:
     """
     Generate a number of figures and plots describing the duration,
     frequency, and profitability of trade "round trips."
@@ -993,12 +995,12 @@ def create_round_trip_tear_sheet(
 
 @plotting.customize
 def create_interesting_times_tear_sheet(
-    returns,
-    benchmark_rets=None,
-    periods=None,
-    legend_loc="best",
-    return_fig=False,
-):
+    returns: pd.Series,
+    benchmark_rets: pd.Series | None = None,
+    periods: Mapping[str, Any] | None = None,
+    legend_loc: Any = "best",
+    return_fig: bool = False,
+) -> plt.Figure | None:
     """
     Generate a number of returns plots around interesting points in time,
     like the flash crash and 9/11.
@@ -1091,18 +1093,18 @@ def create_interesting_times_tear_sheet(
 
 @plotting.customize
 def create_capacity_tear_sheet(
-    returns,
-    positions,
-    transactions,
-    market_data,
-    liquidation_daily_vol_limit=0.2,
-    trade_daily_vol_limit=0.05,
-    last_n_days=utils.APPROX_BDAYS_PER_MONTH * 6,
-    days_to_liquidate_limit=1,
-    estimate_intraday="infer",
-    return_fig=False,
-    hide_positions=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame,
+    transactions: pd.DataFrame,
+    market_data: pd.DataFrame,
+    liquidation_daily_vol_limit: float = 0.2,
+    trade_daily_vol_limit: float = 0.05,
+    last_n_days: int = utils.APPROX_BDAYS_PER_MONTH * 6,
+    days_to_liquidate_limit: int = 1,
+    estimate_intraday: str | bool = "infer",
+    return_fig: bool = False,
+    hide_positions: bool = False,
+) -> plt.Figure | None:
     """
     Generates a report detailing portfolio size constraints set by
     least liquid tickers. Plots a "capacity sweep," a curve describing
@@ -1224,15 +1226,15 @@ def create_capacity_tear_sheet(
 
 @plotting.customize
 def create_perf_attrib_tear_sheet(
-    returns,
-    positions,
-    factor_returns,
-    factor_loadings,
-    transactions=None,
-    pos_in_dollars=True,
-    factor_partitions=FACTOR_PARTITIONS,
-    return_fig=False,
-):
+    returns: pd.Series,
+    positions: pd.DataFrame,
+    factor_returns: pd.DataFrame,
+    factor_loadings: pd.DataFrame,
+    transactions: pd.DataFrame | None = None,
+    pos_in_dollars: bool = True,
+    factor_partitions: Mapping[str, Sequence[str]] | None = FACTOR_PARTITIONS,
+    return_fig: bool = False,
+) -> plt.Figure | None:
     """
     Generate plots and tables for analyzing a strategy's performance.
 
