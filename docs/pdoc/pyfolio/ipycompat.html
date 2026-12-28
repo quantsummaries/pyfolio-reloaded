@@ -58,7 +58,7 @@
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
 </span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="n">IPY_MAJOR</span> <span class="o">=</span> <span class="n">IPython</span><span class="o">.</span><span class="n">version_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 </span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="k">if</span> <span class="n">IPY_MAJOR</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>    <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"IPython version </span><span class="si">%d</span><span class="s2"> is not supported."</span> <span class="o">%</span> <span class="n">IPY_MAJOR</span><span class="p">)</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>    <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">&quot;IPython version </span><span class="si">%d</span><span class="s2"> is not supported.&quot;</span> <span class="o">%</span> <span class="n">IPY_MAJOR</span><span class="p">)</span>
 </span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
 </span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="n">IPY3</span> <span class="o">=</span> <span class="n">IPY_MAJOR</span> <span class="o">==</span> <span class="mi">3</span>
 </span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
@@ -72,7 +72,7 @@
 </span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">nbformat</span><span class="w"> </span><span class="kn">import</span> <span class="n">read</span>
 </span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"read"</span><span class="p">]</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;read&quot;</span><span class="p">]</span>
 </span></pre></div>
 
 
@@ -89,7 +89,7 @@
     </div>
     <a class="headerlink" href="#read"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="read-141"><a href="#read-141"><span class="linenos">141</span></a><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">fp</span><span class="p">,</span> <span class="n">as_version</span><span class="p">,</span> <span class="n">capture_validation_error</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span id="read-142"><a href="#read-142"><span class="linenos">142</span></a><span class="w">    </span><span class="sd">"""Read a notebook from a file as a NotebookNode of the given version.</span>
+</span><span id="read-142"><a href="#read-142"><span class="linenos">142</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a notebook from a file as a NotebookNode of the given version.</span>
 </span><span id="read-143"><a href="#read-143"><span class="linenos">143</span></a>
 </span><span id="read-144"><a href="#read-144"><span class="linenos">144</span></a><span class="sd">    The string can contain a notebook of any version.</span>
 </span><span id="read-145"><a href="#read-145"><span class="linenos">145</span></a><span class="sd">    The notebook will be returned `as_version`, converting, if necessary.</span>
@@ -106,7 +106,7 @@
 </span><span id="read-156"><a href="#read-156"><span class="linenos">156</span></a><span class="sd">        The notebook will be converted, if necessary.</span>
 </span><span id="read-157"><a href="#read-157"><span class="linenos">157</span></a><span class="sd">        Pass nbformat.NO_CONVERT to prevent conversion.</span>
 </span><span id="read-158"><a href="#read-158"><span class="linenos">158</span></a><span class="sd">    capture_validation_error : dict, optional</span>
-</span><span id="read-159"><a href="#read-159"><span class="linenos">159</span></a><span class="sd">        If provided, a key of "ValidationError" with a</span>
+</span><span id="read-159"><a href="#read-159"><span class="linenos">159</span></a><span class="sd">        If provided, a key of &quot;ValidationError&quot; with a</span>
 </span><span id="read-160"><a href="#read-160"><span class="linenos">160</span></a><span class="sd">        value of the ValidationError instance will be added</span>
 </span><span id="read-161"><a href="#read-161"><span class="linenos">161</span></a><span class="sd">        to the dictionary.</span>
 </span><span id="read-162"><a href="#read-162"><span class="linenos">162</span></a>
@@ -114,12 +114,12 @@
 </span><span id="read-164"><a href="#read-164"><span class="linenos">164</span></a><span class="sd">    -------</span>
 </span><span id="read-165"><a href="#read-165"><span class="linenos">165</span></a><span class="sd">    nb : NotebookNode</span>
 </span><span id="read-166"><a href="#read-166"><span class="linenos">166</span></a><span class="sd">        The notebook that was read.</span>
-</span><span id="read-167"><a href="#read-167"><span class="linenos">167</span></a><span class="sd">    """</span>
+</span><span id="read-167"><a href="#read-167"><span class="linenos">167</span></a><span class="sd">    &quot;&quot;&quot;</span>
 </span><span id="read-168"><a href="#read-168"><span class="linenos">168</span></a>
 </span><span id="read-169"><a href="#read-169"><span class="linenos">169</span></a>    <span class="k">try</span><span class="p">:</span>
 </span><span id="read-170"><a href="#read-170"><span class="linenos">170</span></a>        <span class="n">buf</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 </span><span id="read-171"><a href="#read-171"><span class="linenos">171</span></a>    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
-</span><span id="read-172"><a href="#read-172"><span class="linenos">172</span></a>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fp</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># noqa: PTH123</span>
+</span><span id="read-172"><a href="#read-172"><span class="linenos">172</span></a>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fp</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># noqa: PTH123</span>
 </span><span id="read-173"><a href="#read-173"><span class="linenos">173</span></a>            <span class="k">return</span> <span class="n">reads</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">as_version</span><span class="p">,</span> <span class="n">capture_validation_error</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </span><span id="read-174"><a href="#read-174"><span class="linenos">174</span></a>
 </span><span id="read-175"><a href="#read-175"><span class="linenos">175</span></a>    <span class="k">return</span> <span class="n">reads</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">as_version</span><span class="p">,</span> <span class="n">capture_validation_error</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
