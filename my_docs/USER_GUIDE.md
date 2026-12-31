@@ -305,6 +305,19 @@ flowchart TD
 
 Generate a returns chart and persist return/statistics artifacts for one named return series.
 
+**How it differs from `tears.create_returns_tear_sheet`**
+
+- `return_stats_wrapper` is a higher-level orchestration/persistence helper:
+  - validates inputs (`freq`, `port_rets.name`),
+  - branches on trading frequency (`freq == 1` full tear sheet, `freq > 1` rolling-returns-only view),
+  - computes perf stats via `timeseries.perf_stats(...)`,
+  - writes image and parquet outputs to `output_dir`,
+  - and manages figure lifecycle cleanup.
+- `tears.create_returns_tear_sheet` is a lower-level analysis/plotting function:
+  - builds the multi-panel returns tear-sheet figure and prints/shows summary stats and drawdown tables,
+  - optionally returns the figure when `return_fig=True`,
+  - but does not write output files or manage output paths itself.
+
 **Behavior**
 
 - Validates:
@@ -330,6 +343,48 @@ Generate a returns chart and persist return/statistics artifacts for one named r
 - `pd.DataFrame` with `metric`/`value` rows when `freq == 1`
 - empty `pd.DataFrame(columns=["metric", "value"])` when `freq > 1`
 
+**Example input and output**
+
+Example `port_rets` numeric values used below: `[0.0100, -0.0040, 0.0065]` (i.e., +1.00%, -0.40%, +0.65%).
+
+```python
+import pandas as pd
+from pathlib import Path
+from pyfolio.wrapper import return_stats_wrapper
+
+dates = pd.to_datetime(["2026-01-02", "2026-01-05", "2026-01-06"])
+port_rets = pd.Series([0.0100, -0.0040, 0.0065], index=dates, name="alpha_1d")
+benchmark_rets = pd.Series([0.0080, -0.0030, 0.0050], index=dates, name="spy")
+
+stats = return_stats_wrapper(
+    port_rets=port_rets,
+    freq=1,
+    output_dir=Path("outputs/pyfolio"),
+    benchmark_rets=benchmark_rets,
+)
+
+print(stats.head())
+```
+
+Example returned dataframe shape/content (illustrative):
+
+```text
+           metric     value
+0   Annual return   0.1234
+1  Cumulative returns 0.0125
+2  Annual volatility  0.1456
+3   Sharpe ratio      0.8421
+...
+```
+
+Artifacts written to `outputs/pyfolio` for this call:
+
+- `returns_tear_sheet_alpha_1d.png`
+- `returns_alpha_1d.parquet`
+- `perf_stats_alpha_1d.parquet` (because `freq == 1`)
+
+If called with `freq > 1`, the function still writes the PNG + returns parquet, but returns an empty dataframe with columns `metric`, `value` and removes any stale `perf_stats_<name>.parquet`.
+
 ### `intraday_to_daily_port_rets`
 [Back to TOC](#table-of-contents)
 
@@ -354,3 +409,56 @@ Convert grouped intraday return columns to daily returns, run per-series reporti
 
 - Combined dataframe with `metric` plus one column per `<feature>_<horizon>` when data exists
 - empty dataframe when no statistics were produced
+
+**Example input and output**
+
+```python
+import pandas as pd
+from pathlib import Path
+from pyfolio.wrapper import intraday_to_daily_port_rets
+
+intraday_port_rets = pd.DataFrame(
+    {
+        "date": pd.to_datetime(
+            [
+                "2026-01-02 10:00", "2026-01-02 15:30", "2026-01-05 11:00",
+                "2026-01-02 10:00", "2026-01-02 15:30", "2026-01-05 11:00",
+            ]
+        ),
+        "feature": ["mom", "mom", "mom", "value", "value", "value"],
+        "ret_1d": [0.0020, -0.0010, 0.0030, 0.0015, 0.0005, -0.0020],
+        "ret_5d": [0.0040, -0.0020, 0.0060, 0.0030, 0.0010, -0.0035],
+    }
+)
+
+perf = intraday_to_daily_port_rets(
+    intraday_port_rets=intraday_port_rets,
+    output_dir=Path("outputs/pyfolio"),
+)
+
+print(perf.head())
+```
+
+Example input (tabular):
+
+```text
+date                 feature  ret_1d   ret_5d
+2026-01-02 10:00     mom      0.0020   0.0040
+2026-01-02 15:30     mom     -0.0010  -0.0020
+2026-01-05 11:00     mom      0.0030   0.0060
+2026-01-02 10:00     value    0.0015   0.0030
+2026-01-02 15:30     value    0.0005   0.0010
+2026-01-05 11:00     value   -0.0020  -0.0035
+```
+
+Example returned dataframe shape/content (illustrative):
+
+```text
+               metric  mom_ret_1d  mom_ret_5d  value_ret_1d  value_ret_5d
+0       Annual return      0.1120      0.1680        0.0870        0.1300
+1  Cumulative returns      0.0040      0.0080       -0.0000        0.0005
+2   Annual volatility      0.1420      0.1490        0.1260        0.1330
+...
+```
+
+Artifacts written in `outputs/pyfolio` are generated per `<feature>_<horizon>` series through `return_stats_wrapper` (PNG + returns parquet + perf-stats parquet when `freq=1`).
